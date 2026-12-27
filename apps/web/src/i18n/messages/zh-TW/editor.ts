@@ -82,6 +82,13 @@ export default {
     noFolderHint: `點選上方按鈕開啟本機資料夾`,
     fileLoaded: `已載入檔案：{name}`,
     openFileFailed: `開啟檔案失敗`,
+    pathPlaceholder: `資料夾的絕對路徑`,
+    localBridgeHint: `輸入 Codex 也會編輯的那個資料夾路徑`,
+    newArticle: `新增文章`,
+    fileCreated: `已建立檔案：{name}`,
+    conflictMessage: `{path} 已在磁碟上被修改。編輯器中未儲存的內容已保留。`,
+    reloadFromDisk: `從磁碟重新載入`,
+    keepEditorChanges: `保留編輯器中的修改`,
   },
   editorState: {
     title: `匯入/匯出專案設定`,

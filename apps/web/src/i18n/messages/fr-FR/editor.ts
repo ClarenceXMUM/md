@@ -82,6 +82,13 @@ export default {
     noFolderHint: `Clique sur le bouton ci-dessus pour ouvrir un dossier local`,
     fileLoaded: `Fichier chargé : {name}`,
     openFileFailed: `Impossible d'ouvrir le fichier`,
+    pathPlaceholder: `Chemin absolu du dossier`,
+    localBridgeHint: `Saisis le dossier que Codex modifie aussi`,
+    newArticle: `Nouvel article`,
+    fileCreated: `Fichier créé : {name}`,
+    conflictMessage: `{path} a changé sur le disque. Le texte non enregistré de l'éditeur a été conservé.`,
+    reloadFromDisk: `Recharger depuis le disque`,
+    keepEditorChanges: `Conserver les modifications de l'éditeur`,
   },
   editorState: {
     title: `Importer / exporter les réglages du projet`,

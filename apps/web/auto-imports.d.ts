@@ -261,6 +261,8 @@ declare global {
   const useKeyModifier: typeof import('@vueuse/core').useKeyModifier
   const useLastChanged: typeof import('@vueuse/shared').useLastChanged
   const useLiveAnnouncer: typeof import('@vueuse/core').useLiveAnnouncer
+  const useLocalFolderFileSync: typeof import('./src/composables/useLocalFolderFileSync').useLocalFolderFileSync
+  const useLocalFolderStore: typeof import('./src/stores/localFolder').useLocalFolderStore
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
   const useLocaleStore: typeof import('./src/stores/locale').useLocaleStore
   const useLocalizedAIServiceOptions: typeof import('./src/composables/useLocalizedAIServices').useLocalizedAIServiceOptions
@@ -408,6 +410,9 @@ declare global {
   // @ts-ignore
   export type { FileSystemNode } from './src/stores/folderSource'
   import('./src/stores/folderSource')
+  // @ts-ignore
+  export type { LocalFolderConflict } from './src/stores/localFolder'
+  import('./src/stores/localFolder')
   // @ts-ignore
   export type { MpAccount } from './src/stores/mpAccounts'
   import('./src/stores/mpAccounts')

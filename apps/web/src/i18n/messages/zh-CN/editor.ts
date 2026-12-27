@@ -82,6 +82,13 @@ export default {
     noFolderHint: `点击上方按钮打开本地文件夹`,
     fileLoaded: `已加载文件：{name}`,
     openFileFailed: `打开文件失败`,
+    pathPlaceholder: `文件夹的绝对路径`,
+    localBridgeHint: `输入 Codex 也会编辑的那个文件夹路径`,
+    newArticle: `新建文章`,
+    fileCreated: `已创建文件：{name}`,
+    conflictMessage: `{path} 已在磁盘上被修改。编辑器中未保存的内容已保留。`,
+    reloadFromDisk: `从磁盘重新加载`,
+    keepEditorChanges: `保留编辑器中的修改`,
   },
   editorState: {
     title: `导入/导出项目配置`,

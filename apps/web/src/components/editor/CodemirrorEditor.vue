@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, unref } from 'vue'
 import EditorPanel from '@/components/editor/EditorPanel.vue'
+import LocalFolderConflictBanner from '@/components/editor/LocalFolderConflictBanner.vue'
 import PreviewPanel from '@/components/editor/PreviewPanel.vue'
 import {
   ResizableHandle,
@@ -8,7 +9,9 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable'
 import { useCursorSync } from '@/composables/useCursorSync'
+import { useLocalFolderFileSync } from '@/composables/useLocalFolderFileSync'
 import { useScrollSync } from '@/composables/useScrollSync'
+import { useLocalFolderStore } from '@/stores/localFolder'
 import { useUIStore } from '@/stores/ui'
 
 const PostSlider = defineAsyncComponent(() => import('@/components/editor/post-slider/index.vue'))
@@ -27,6 +30,8 @@ const CustomComponentDialog = defineAsyncComponent(() => import('@/components/ed
 const MarketplaceDialog = defineAsyncComponent(() => import('@/components/editor/dialogs/MarketplaceDialog.vue'))
 
 const uiStore = useUIStore()
+const localFolderStore = useLocalFolderStore()
+const localFolderSync = useLocalFolderFileSync()
 
 const {
   isMobile,
@@ -261,6 +266,12 @@ watch(isMobile, (mobile) => {
 })
 
 onMounted(() => {
+  void localFolderStore.detect().then((available) => {
+    if (available && localFolderStore.isOpen) {
+      uiStore.isOpenFolderPanel = true
+      localFolderSync.startWatching()
+    }
+  })
   redistributePanelSizes()
   if (!isMobile.value && isOpenPostSlider.value)
     resizePanelSafely(postSliderPanelRef, 20)
@@ -290,6 +301,7 @@ const isImgLoading = computed(() => unref(editorPanelCompRef.value?.isImgLoading
       @start-copy="startCopy"
       @end-copy="endCopy"
     />
+    <LocalFolderConflictBanner />
 
     <main class="container-main flex flex-1 flex-col">
       <div

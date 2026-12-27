@@ -82,6 +82,13 @@ export default {
     noFolderHint: `Click the button above to open a local folder`,
     fileLoaded: `Loaded file: {name}`,
     openFileFailed: `Failed to open file`,
+    pathPlaceholder: `Absolute folder path`,
+    localBridgeHint: `Enter the folder path that Codex also edits`,
+    newArticle: `New article`,
+    fileCreated: `Created file: {name}`,
+    conflictMessage: `{path} changed on disk. Your unsaved editor text was kept.`,
+    reloadFromDisk: `Reload from disk`,
+    keepEditorChanges: `Keep editor changes`,
   },
   editorState: {
     title: `Import / Export Project Settings`,
