@@ -112,6 +112,11 @@ function createLocalFolderFileSync() {
     if (!target || target.filePath !== filePath)
       return
 
+    // Our own save also triggers the watcher. Wait for that write so the
+    // disk copy is not mistaken for an external edit.
+    if (writing)
+      await writing
+
     const disk = await folderStore.readFile(filePath)
     const editorContent = currentEditorContent(target) ?? target.syncedContent
     const decision = decideDiskSync({
@@ -123,6 +128,8 @@ function createLocalFolderFileSync() {
     if (decision === `ignore`) {
       target.syncedHash = disk.hash
       folderStore.currentHash = disk.hash
+      if (editorContent !== target.syncedContent)
+        scheduleSync()
       return
     }
 

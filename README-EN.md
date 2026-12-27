@@ -88,9 +88,9 @@ pnpm i
 # Start the dev server, available at http://localhost:5173/md/
 pnpm web dev
 
-# Optional: share a local Markdown folder with Codex or another editor
+# Optional: install the standalone local editor for Codex co-editing
 # See docs/local-folder.md
-MD_LOCAL_DIR="$HOME/Projects/articles" pnpm web dev
+npx pnpm@12.30.1 md-local install
 
 # Production build, served under /md/
 pnpm web build

@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "run-s \"build:only {@}\" type-check --",
     "build:only": "vite build",
+    "build:local": "cross-env MD_LOCAL_SERVICE=1 vite build --outDir dist-local --emptyOutDir",
     "build:h5-netlify": "run-s \"build:h5-netlify:only {@}\" type-check --",
     "build:h5-netlify:only": "cross-env SERVER_ENV=NETLIFY vite build",
     "build:utools": "cross-env SERVER_ENV=UTOOLS vite build --mode utools --outDir ../utools/dist --emptyOutDir",

@@ -20,8 +20,9 @@ const isNetlify = process.env.SERVER_ENV === `NETLIFY`
 const isUTools = process.env.SERVER_ENV === `UTOOLS`
 const isCfWorkers = process.env.CF_WORKERS === `1`
 const isCfPages = process.env.CF_PAGES === `1`
+const isLocalService = process.env.MD_LOCAL_SERVICE === `1`
 
-const base = isNetlify || isCfWorkers || isCfPages ? `/` : isUTools ? `./` : `/md/`
+const base = isLocalService || isNetlify || isCfWorkers || isCfPages ? `/` : isUTools ? `./` : `/md/`
 
 const vueuseAutoImportExclusions = new Set([`toRefs`, `utils`, `toRef`, `toValue`])
 
