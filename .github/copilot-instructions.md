@@ -13,7 +13,7 @@ This repository is a pnpm monorepo for **doocs/md**, a WeChat Markdown editor. C
 - **Install:** `pnpm install`
 - **Lint (ESLint + Prettier):** `pnpm run lint`
 - **Type Check:** `pnpm run type-check`
-- **Tests:** `pnpm run test` (`@md/shared`, `@md/core`, `@md/web`, `@md/api`)
+- **Tests:** `pnpm run test` (`@md/shared`, `@md/core`, `@md/mcp-server`, `@md/web`, `@md/api`)
 
 ### Web App (`@md/web`)
 
@@ -43,7 +43,7 @@ This repository is a pnpm monorepo for **doocs/md**, a WeChat Markdown editor. C
 - **`packages/config`**: Shared TypeScript config.
 - **`packages/md-cli`**: Published npm CLI that serves the built web app.
 - **`apps/dsh`**: Published npm plugin `@doocs/dsh-md` for DeepSeek Harness (`publishConfig.directory`: `dist`).
-- **`packages/mcp-server`**: MCP tools (`render_markdown`, `list_themes`, `list_colors`, …).
+- **`packages/mcp-server`**: MCP tools (`render_markdown`, `render_markdown_file`, `list_themes`, `list_colors`, …).
 - **`docs/examples/wechat-openapi-worker/`**: standalone WeChat OpenAPI proxy (not in the pnpm workspace).
 
 Details: [docs/architecture.md](../docs/architecture.md).

@@ -37,7 +37,7 @@ pnpm install          # 安装所有依赖
 pnpm start            # 等同于 `pnpm web dev`
 pnpm run lint         # ESLint --fix 全项目检查
 pnpm run type-check   # 类型检查（web 用 vue-tsc，其余包用 tsc）
-pnpm run test         # 单元测试（@md/shared、@md/core、@md/web、@md/api）
+pnpm run test         # 单元测试（@md/shared、@md/core、@md/mcp-server、@md/web、@md/api）
 pnpm run build:cli    # 构建 web + 复制产物到 md-cli
 pnpm run build:dsh    # 构建 DeepSeek Harness 插件到 apps/dsh/dist
 pnpm run pack:cli     # 构建并生成 CLI npm tarball
@@ -78,7 +78,7 @@ pnpm mcp <cmd>        # 在 @md/mcp-server 中执行命令（render_markdown 等
 pnpm mcp dev          # MCP Server 监听模式
 ```
 
-`@md/mcp-server` 通过 stdio 暴露 `render_markdown`、`list_themes`、`list_colors` 等工具，配置见 [packages/mcp-server/README.md](./packages/mcp-server/README.md)、[`.vscode/mcp.json`](./.vscode/mcp.json) 与 [`.cursor/mcp.json`](./.cursor/mcp.json)。
+`@md/mcp-server` 通过 stdio 暴露 `render_markdown`、`render_markdown_file`、`list_themes`、`list_colors` 等工具，配置见 [packages/mcp-server/README.md](./packages/mcp-server/README.md)、[`.vscode/mcp.json`](./.vscode/mcp.json) 与 [`.cursor/mcp.json`](./.cursor/mcp.json)。
 
 ## 架构
 

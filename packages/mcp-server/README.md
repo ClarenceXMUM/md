@@ -47,6 +47,27 @@ Convert Markdown text to styled HTML using the full doocs/md rendering pipeline.
 
 Returns `{ html, frontMatter, readingTime: { words, minutes } }`.
 
+### `render_markdown_file`
+
+Read a local Markdown file, render it with the same pipeline and options as `render_markdown`, and save the styled HTML to a local file.
+
+| Parameter    | Type     | Default                             | Description                                                         |
+| ------------ | -------- | ----------------------------------- | ------------------------------------------------------------------- |
+| `inputPath`  | `string` | —                                   | Path to a `.md` or `.markdown` file                                 |
+| `outputPath` | `string` | input path with a `.html` extension | Path to write the styled HTML (`.html` or `.htm`)                   |
+| _(others)_   |          | same as `render_markdown`           | Theme, colors, fonts, and the rest of the `render_markdown` options |
+
+Returns `{ inputPath, outputPath, frontMatter, readingTime: { words, minutes } }`. The HTML itself is written to `outputPath`.
+
+Filesystem rules:
+
+- Only Markdown files can be read, and only HTML files can be written.
+- Existing output files are never overwritten. Choose a new `outputPath` or delete the old file first.
+- Missing files, invalid paths, and paths outside the allowed root return a clear error.
+- Access is confined to `MD_MCP_ROOT` when that environment variable is set. Otherwise the allowed root is the repository root.
+- Relative paths resolve against that root. The documented MCP client configs set `cwd` to `packages/mcp-server`, so `article.md` means `<repo>/article.md`.
+- The output directory must already exist.
+
 ### Other tools
 
 | Tool                     | Description                                                                       |
@@ -160,6 +181,10 @@ render_markdown 支持哪些 Markdown 扩展？给我每个扩展的示例写法
 
 ```
 列出所有内置 AI 服务，帮我找一个支持 DeepSeek-V3 的接入点。
+```
+
+```
+把仓库里的 apps/web/src/assets/example/markdown.en-US.md 渲染成微信公众号 HTML，使用 grace 主题，保存为 article.html。不要覆盖已有文件。
 ```
 
 ## Development

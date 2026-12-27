@@ -19,6 +19,12 @@ import {
   themeOptions,
 } from './config-options'
 
+import {
+  defaultHtmlOutputPath,
+  readMarkdownFile,
+  resolveAllowedRoot,
+  writeHtmlFile,
+} from './local-files'
 import { buildRenderedOutput } from './render-article'
 
 const headingStyleEnum = z.enum([`default`, `color-only`, `border-bottom`, `border-left`, `custom`])
@@ -136,9 +142,27 @@ export const renderMarkdownInputSchema = z.object({
     .describe(`Additional custom CSS appended after theme styles (highest priority).`),
 })
 
+export const renderMarkdownFileInputSchema = renderMarkdownInputSchema.omit({ markdown: true }).extend({
+  inputPath: z.string().min(1).describe(
+    `Path to a local Markdown file (.md or .markdown). Relative paths resolve against MD_MCP_ROOT, `
+    + `or the repository root when MD_MCP_ROOT is unset. Paths must stay inside that root.`,
+  ),
+  outputPath: z.string().min(1).optional().describe(
+    `Path to write the styled HTML file (.html or .htm). Relative paths resolve against the same root as inputPath. `
+    + `Defaults to the input path with a .html extension. Existing files are never overwritten.`,
+  ),
+})
+
 function jsonText(data: unknown) {
   return {
     content: [{ type: `text` as const, text: JSON.stringify(data) }],
+  }
+}
+
+function errorText(message: string) {
+  return {
+    content: [{ type: `text` as const, text: message }],
+    isError: true as const,
   }
 }
 
@@ -160,6 +184,42 @@ server.registerTool(
   async (args) => {
     const result = await buildRenderedOutput(args)
     return jsonText(result)
+  },
+)
+
+server.registerTool(
+  `render_markdown_file`,
+  {
+    description:
+      `Read a local Markdown file, render it with the same doocs/md pipeline and options as render_markdown, `
+      + `and save the styled HTML to a local file. Only Markdown files can be read and only HTML files can be written. `
+      + `Access is confined to MD_MCP_ROOT (repository root by default). Existing output files are not overwritten.`,
+    inputSchema: renderMarkdownFileInputSchema,
+  },
+  async (args) => {
+    try {
+      const root = resolveAllowedRoot()
+      const { inputPath, outputPath, ...renderOptions } = args
+      const input = await readMarkdownFile(root, inputPath)
+      const targetOutput = outputPath?.trim()
+        ? outputPath
+        : defaultHtmlOutputPath(input.path)
+      const result = await buildRenderedOutput({
+        ...renderOptions,
+        markdown: input.markdown,
+      })
+      const writtenPath = await writeHtmlFile(root, targetOutput, result.html)
+      return jsonText({
+        inputPath: input.path,
+        outputPath: writtenPath,
+        frontMatter: result.frontMatter,
+        readingTime: result.readingTime,
+      })
+    }
+    catch (err) {
+      const message = err instanceof Error ? err.message : `Failed to render Markdown file.`
+      return errorText(message)
+    }
   },
 )
 
