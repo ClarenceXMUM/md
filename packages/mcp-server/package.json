@@ -10,6 +10,8 @@
   "scripts": {
     "start": "node --import tsx/esm run.mjs",
     "dev": "node --import tsx/esm --watch run.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
