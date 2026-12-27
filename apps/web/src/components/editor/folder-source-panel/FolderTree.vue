@@ -2,15 +2,17 @@
 import type { FileSystemNode } from '@/stores/folderSource'
 import { ChevronDown, ChevronRight, File, Folder, FolderOpen } from '@lucide/vue'
 
+type FolderTreeNode = Pick<FileSystemNode, `name` | `path` | `type` | `children`>
+
 interface Props {
-  nodes: FileSystemNode[]
+  nodes: FolderTreeNode[]
   selectedPath?: string
   expandedPaths?: Set<string>
   level?: number
 }
 
 interface Emits {
-  (e: 'select', node: FileSystemNode): void
+  (e: 'select', node: FolderTreeNode): void
   (e: 'toggleExpand', path: string): void
 }
 
@@ -25,7 +27,7 @@ const isSelected = (path: string) => props.selectedPath === path
 
 const isExpanded = (path: string) => props.expandedPaths.has(path)
 
-function handleNodeClick(node: FileSystemNode, event: MouseEvent) {
+function handleNodeClick(node: FolderTreeNode, event: MouseEvent) {
   event.stopPropagation()
   if (node.type === `file`) {
     emit(`select`, node)
@@ -35,7 +37,7 @@ function handleNodeClick(node: FileSystemNode, event: MouseEvent) {
   }
 }
 
-function handleToggleClick(node: FileSystemNode, event: MouseEvent) {
+function handleToggleClick(node: FolderTreeNode, event: MouseEvent) {
   event.stopPropagation()
   if (node.type === `directory`) {
     emit(`toggleExpand`, node.path)

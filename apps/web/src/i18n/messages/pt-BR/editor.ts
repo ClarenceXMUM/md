@@ -82,6 +82,13 @@ export default {
     noFolderHint: `Clique no botão acima para abrir uma pasta local`,
     fileLoaded: `Arquivo carregado: {name}`,
     openFileFailed: `Falha ao abrir o arquivo`,
+    pathPlaceholder: `Caminho absoluto da pasta`,
+    localBridgeHint: `Digite a pasta que o Codex também edita`,
+    newArticle: `Novo artigo`,
+    fileCreated: `Arquivo criado: {name}`,
+    conflictMessage: `{path} mudou no disco. O texto não salvo do editor foi mantido.`,
+    reloadFromDisk: `Recarregar do disco`,
+    keepEditorChanges: `Manter alterações do editor`,
   },
   editorState: {
     title: `Importar / exportar configurações do projeto`,

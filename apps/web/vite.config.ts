@@ -12,6 +12,7 @@ import { defineConfig, loadEnv } from 'vite'
 import { VitePluginRadar } from 'vite-plugin-radar'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
+import { localFolderPlugin } from './plugins/vite-plugin-local-folder.ts'
 import { utoolsLocalAssetsPlugin } from './plugins/vite-plugin-utools-local-assets.ts'
 import { videoMediaPlugin } from './plugins/vite-plugin-video-media.ts'
 
@@ -165,6 +166,7 @@ export default defineConfig(({ mode }) => {
       }),
       isUTools && utoolsLocalAssetsPlugin(),
       videoMediaPlugin(),
+      localFolderPlugin(),
     ],
     resolve: {
       alias: { '@': fileURLToPath(new URL(`./src`, import.meta.url)) },
@@ -176,7 +178,10 @@ export default defineConfig(({ mode }) => {
       include: [`diff-match-patch`, `pinyin-pro`],
     },
     dev: { sourcemap: { css: true } },
-    server: { proxy: mdApiProxy(env) },
+    server: {
+      host: `127.0.0.1`,
+      proxy: mdApiProxy(env),
+    },
     build: {
       rolldownOptions: {
         onwarn(warning, warn) {

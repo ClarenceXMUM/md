@@ -82,6 +82,13 @@ export default {
     noFolderHint: `上のボタンをクリックしてローカルフォルダーを開く`,
     fileLoaded: `ファイルを読み込みました: {name}`,
     openFileFailed: `ファイルを開けませんでした`,
+    pathPlaceholder: `フォルダーの絶対パス`,
+    localBridgeHint: `Codex も編集するフォルダーのパスを入力してください`,
+    newArticle: `新規記事`,
+    fileCreated: `ファイルを作成しました: {name}`,
+    conflictMessage: `{path} がディスク上で変更されました。エディターの未保存テキストは保持されています。`,
+    reloadFromDisk: `ディスクから再読み込み`,
+    keepEditorChanges: `エディターの変更を保持`,
   },
   editorState: {
     title: `プロジェクト設定のインポート / エクスポート`,

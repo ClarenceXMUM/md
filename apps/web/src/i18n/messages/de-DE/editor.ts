@@ -82,6 +82,13 @@ export default {
     noFolderHint: `Klicke oben auf die Schaltfläche, um einen lokalen Ordner zu öffnen`,
     fileLoaded: `Datei geladen: {name}`,
     openFileFailed: `Datei konnte nicht geöffnet werden`,
+    pathPlaceholder: `Absoluter Ordnerpfad`,
+    localBridgeHint: `Gib den Ordner ein, den auch Codex bearbeitet`,
+    newArticle: `Neuer Artikel`,
+    fileCreated: `Datei erstellt: {name}`,
+    conflictMessage: `{path} wurde auf dem Datenträger geändert. Ungespeicherter Editortext wurde behalten.`,
+    reloadFromDisk: `Vom Datenträger neu laden`,
+    keepEditorChanges: `Editoränderungen behalten`,
   },
   editorState: {
     title: `Projekteinstellungen importieren / exportieren`,

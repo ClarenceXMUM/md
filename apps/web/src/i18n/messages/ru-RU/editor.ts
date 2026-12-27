@@ -82,6 +82,13 @@ export default {
     noFolderHint: `Нажмите кнопку выше, чтобы открыть локальную папку`,
     fileLoaded: `Загружен файл: {name}`,
     openFileFailed: `Не удалось открыть файл`,
+    pathPlaceholder: `Абсолютный путь к папке`,
+    localBridgeHint: `Укажите папку, которую также редактирует Codex`,
+    newArticle: `Новая статья`,
+    fileCreated: `Создан файл: {name}`,
+    conflictMessage: `{path} изменился на диске. Несохранённый текст редактора сохранён.`,
+    reloadFromDisk: `Перезагрузить с диска`,
+    keepEditorChanges: `Оставить правки редактора`,
   },
   editorState: {
     title: `Импорт и экспорт настроек проекта`,

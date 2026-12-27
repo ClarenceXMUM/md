@@ -5,6 +5,7 @@ export {}
 declare global {
   interface Window {
     __MD_UTOOLS__?: boolean
+    __MD_LOCAL_FOLDER__?: { token: string }
     $cose?: CoseApi
     syncPost?: (data: { thumb: string, title: string, desc: string, content: string }) => void
 
