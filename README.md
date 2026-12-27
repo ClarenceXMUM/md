@@ -89,8 +89,8 @@ pnpm i
 # 启动开发模式，访问 http://localhost:5173/md/
 pnpm web dev
 
-# 可选：与 Codex 等工具共用本地 Markdown 文件夹，见 docs/local-folder.md
-MD_LOCAL_DIR="$HOME/Projects/articles" pnpm web dev
+# 可选：安装独立本地编辑器，便于与 Codex 共同编辑，见 docs/local-folder.md
+npx pnpm@12.30.1 md-local install
 
 # 构建，部署在 /md 路径下
 pnpm web build
